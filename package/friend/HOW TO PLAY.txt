@@ -1,0 +1,127 @@
+RE2 HORDE MODE
+==============
+
+Wave survival in the Raccoon City Police Station, using the game's own zombies, windows and map.
+Zombies climb in through the windows; kill them for points, board windows back up, and spend points
+on doors, weapons and ammo. Early test build: expect rough edges.
+
+
+WHAT YOU NEED
+-------------
+* Resident Evil 2 (2019) on Steam, on the normal version of the game (Steam's default branch).
+  The older "DX11" beta branch does not work: Steam > right-click Resident Evil 2 > Properties >
+  Betas > None.
+* Windows 10 or 11, or a Steam Deck (see STEAM DECK below).
+* Nothing else. The installer brings REFramework (the mod loader) with it.
+
+
+INSTALL (one click)
+-------------------
+1. Unzip this folder anywhere (Desktop is fine).
+2. Close Resident Evil 2 if it is running.
+3. Double-click  "Install Horde Mode.bat".
+   It finds the game through Steam, backs up your save to
+   Documents\RE2 Horde Mode\save backups, and copies the mod in.
+   (If Windows SmartScreen says "Windows protected your PC", click More info > Run anyway.)
+4. Start Resident Evil 2 from Steam as normal.
+
+The first start after installing takes a little longer, and a REFramework window may show at the
+top of the screen. Press Insert to hide or show it. You do not need it to play.
+
+
+STEAM DECK (or Linux)
+---------------------
+The .bat files are for Windows. On a Steam Deck:
+1. Switch to Desktop Mode (Steam button > Power > Switch to Desktop).
+2. Copy this zip to the Deck, right-click it > Extract > Extract archive here.
+3. Make sure Resident Evil 2 is closed. Open the "RE2 Horde Mode" folder, right-click
+   "install-steamdeck.sh" > Run In Konsole.
+   (If that option is missing: right-click the folder background > Open Terminal Here, and type
+    bash install-steamdeck.sh   then press Enter.)
+4. ONCE: in Steam, Resident Evil 2 > gear icon > Properties > General > Launch Options, paste:
+
+       WINEDLLOVERRIDES="dinput8=n,b" %command%
+
+   Without this the game ignores the mod. (Uninstall: run uninstall-steamdeck.sh the same way,
+   and clear the launch option.)
+5. Back to Gaming Mode and start the game.
+
+Controls on the Deck: menus work with the buttons as normal. The mod's extra keys are keyboard
+keys, so map them with Steam Input: in game press the Steam button > Controller settings > edit
+the layout, and set for example
+   L4 (back button) = keyboard V        (board up a window, hold)
+   R4               = keyboard B        (buy)
+   L5 / R5          = keyboard Up / Down arrows (shop)
+To type the room code and server address on the Join page, open the on-screen keyboard with
+STEAM + X. Tab is on the on-screen keyboard too.
+
+Same Steam account on the PC and the Deck: Steam only lets one device play at a time, so the
+second one to start the game is blocked ("game running on another computer"). Put the Deck in
+Offline Mode first (Desktop Mode: Steam menu > Go Offline), then start the game. The mod's own
+connection still works offline; it does not go through Steam.
+
+Performance: Horde Mode keeps most of the police station loaded so zombies can roam, which costs
+frame rate. On the Deck use low settings and ray tracing off.
+
+
+PLAYING TOGETHER
+----------------
+One player hosts the relay (the small server that passes player positions between the games) and
+gives the other player its address. The host runs "Host Relay.bat" on their PC (the host has it).
+
+HOST (the player running the relay):
+  1. Run "Host Relay.bat" and leave its window open.
+  2. Start the game. On the title menu choose  Horde Mode > Host a Game.
+  3. Pick a character and a difficulty. You get a 4-letter ROOM CODE. Tell it to your friend.
+  4. When your friend shows up in the Players line, choose  Start Game.
+
+FRIEND (joining):
+  1. Start the game. On the title menu choose  Horde Mode > Join a Game.
+  2. Pick the OTHER character (if the host is Leon, pick Claire). Two players on the same
+     character cannot see each other yet.
+  3. Type the ROOM CODE. Press Tab, then type the SERVER address the host gave you
+     (for example 100.101.102.103). Backspace deletes. Press Enter to join.
+  4. Wait in the room. The game starts for you when the host chooses Start Game.
+
+Your choices are remembered for next time.
+
+
+CONTROLS
+--------
+Normal game controls for moving, aiming, shooting and reloading, plus these keyboard keys:
+
+  V (hold)        board up a broken window you are standing at
+  B               buy: a door or blockage you are standing at, or the chosen shop item
+  Up / Down       choose a shop item (shops are at the typewriters)
+
+The price and key are shown on screen when you are next to something you can buy.
+These extra keys are keyboard only for now.
+
+
+WHAT WORKS IN THIS TEST BUILD
+-----------------------------
+* Waves, windows, boarding up, points, buyable doors and blockages, shops.
+* Online: you see each other's character moving around the station.
+* NOT shared yet: each player has their own zombies, points, doors and windows. You are in the
+  same station but fighting separate hordes. Shared zombies are the next big step.
+* Horde games do not touch your story progress, records or achievements: the mod blocks the game
+  from writing them during a horde game. Your save was also backed up when you installed.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+* "Horde Mode" is not in the title menu: the mod did not load. Make sure the game is on the
+  normal (non-DX11) branch and run the installer again.
+* "Could not connect" in the room: check the server address, check the host's relay window is
+  open, and that the host allowed relay.exe through the Windows firewall.
+* Stuck on a black screen when leaving a game: close the game (Alt+F4) and start it again.
+
+
+UNINSTALL
+---------
+Close the game and double-click  "Uninstall Horde Mode.bat". It removes the mod and puts back
+anything it replaced.
+
+
+Horde Mode uses REFramework by praydog (MIT licence, see files\REFramework-LICENSE.txt).
+It ships no game files; you need your own copy of Resident Evil 2.

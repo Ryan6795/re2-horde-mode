@@ -1,0 +1,2 @@
+# The Steam Deck installers run under bash and break with CRLF.
+*.sh text eol=lf
